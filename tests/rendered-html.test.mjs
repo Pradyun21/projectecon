@@ -3,7 +3,7 @@ import test from "node:test";
 
 const routes = [
   ["/", "Practical economics", "Decisions without data"],
-  ["/our-work", "Projects coming soon", "building community partnerships"],
+  ["/our-work", "Projects coming soon", "Currently working with businesses"],
   ["/about", "Economics should be practical", "Bridge the gap between theory and practice"],
   ["/work-with-us", "Begin with the organization", "Under one minute"],
   ["/contact", "Begin with the organization", "Under one minute"],
