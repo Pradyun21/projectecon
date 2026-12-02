@@ -1,32 +1,23 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const routes = [
-  ["/", "Practical economics", "Decisions without data"],
-  ["/our-work", "Projects coming soon", "Currently working with businesses"],
+  ["/", "Project Econ", "Decisions without data"],
+  ["/our-work", "Public case studies are being prepared", "selection of our work"],
   ["/about", "Economics should be practical", "Bridge the gap between theory and practice"],
-  ["/work-with-us", "Begin with the organization", "Under one minute"],
-  ["/contact", "Begin with the organization", "Under one minute"],
+  ["/work-with-us", "Begin with the organization", "less than one minute"],
+  ["/contact", "Begin with the organization", "less than one minute"],
 ];
 
 async function render(path) {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${path}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }),
-    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
-    { waitUntil() {}, passThroughOnException() {} },
-  );
+  const output = path === "/" ? "index.html" : `${path.slice(1)}.html`;
+  return readFile(new URL(`../.next/server/app/${output}`, import.meta.url), "utf8");
 }
 
 for (const [path, heading, detail] of routes) {
-  test(`server-renders ${path}`, async () => {
-    const response = await render(path);
-    assert.equal(response.status, 200);
-    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-    const html = await response.text();
+  test(`prerenders ${path}`, async () => {
+    const html = await render(path);
     assert.match(html, new RegExp(heading, "i"));
     assert.match(html, new RegExp(detail, "i"));
     assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);

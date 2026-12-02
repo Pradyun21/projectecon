@@ -1,7 +1,15 @@
-export type Project = {
-  name: string; problem: string; concept: string; why: string; strategy: string;
-  implementation: string; result: string; learning: string; date: string; image?: string;
+export type PublishedProject = {
+  slug: string;
+  name: string;
+  industry: string;
+  location: string;
+  overview: string;
+  challenge: string;
+  analysis: string;
+  findings: string[];
+  recommendations: string;
 };
 
-// Add completed projects here. The Our Work page updates automatically.
-export const projects: Project[] = [];
+// Add a case study here only after the business's explicit consent is documented.
+// Keep unapproved drafts outside public application source and public assets.
+export const projects: PublishedProject[] = [];
