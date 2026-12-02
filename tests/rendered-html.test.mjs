@@ -4,7 +4,7 @@ import test from "node:test";
 
 const routes = [
   ["/", "Project Econ", "Decisions without data"],
-  ["/our-work", "Public case studies are being prepared", "selection of our work"],
+  ["/our-work", "Basilico", "Hot Tuna Wok and Roll"],
   ["/about", "Economics should be practical", "Bridge the gap between theory and practice"],
   ["/work-with-us", "Begin with the organization", "less than one minute"],
   ["/contact", "Begin with the organization", "less than one minute"],

@@ -14,29 +14,17 @@ export default function Work() {
     <PageIntro
       eyebrow="Projects"
       title="Economic analysis, clearly documented."
-      text="This page presents a selection of our work, not our full client portfolio. Case studies are published only with the participating business’s explicit consent."
+      text="Explore a selection of our work with local businesses, from menu decisions to reaching and retaining customers."
     />
     <section className="section work-section">
       <div className="container work-layout">
-        <Reveal className="project-privacy">
-          <div className="project-privacy-icon" aria-hidden="true"><EmojiGlyph emoji="🔒" /></div>
-          <div>
-            <p className="eyebrow">Partner privacy</p>
-            <p>To respect the privacy and confidentiality of our business partners, ProjectEcon only publicly showcases projects with the explicit consent of the businesses involved. All published case studies exclude sensitive and proprietary information.</p>
-          </div>
-        </Reveal>
-
         {projects.length > 0 ? <div className="project-list">
-          {projects.map((project, index) => <Reveal className="project-card" key={project.slug}>
-            <article aria-labelledby={`${project.slug}-title`}>
+          {projects.map((project) => (
+            <article className="project-card" key={project.slug} aria-labelledby={`${project.slug}-title`}>
               <header className="project-card-head">
-                <div>
-                  <p className="eyebrow">Case study {String(index + 1).padStart(2, "0")}</p>
-                  <h2 id={`${project.slug}-title`}>{project.name}</h2>
-                </div>
-                <div className="project-tags" aria-label="Business details">
+                <h2 id={`${project.slug}-title`}>{project.name}</h2>
+                <div className="project-tags">
                   <span>{project.industry}</span>
-                  <span>{project.location}</span>
                 </div>
               </header>
 
@@ -52,7 +40,7 @@ export default function Work() {
               </div>
 
               <section className="project-analysis">
-                <p className="eyebrow">Our analysis</p>
+                <h3>Our analysis</h3>
                 <p>{project.analysis}</p>
               </section>
 
@@ -67,7 +55,7 @@ export default function Work() {
                 </section>
               </div>
             </article>
-          </Reveal>)}
+          ))}
         </div> : <Reveal className="empty-card work-empty">
           <div className="empty-icon" aria-hidden="true"><EmojiGlyph emoji="📁" /></div>
           <p className="eyebrow">Case studies in review</p>
@@ -75,6 +63,14 @@ export default function Work() {
           <p>We are preparing concise project summaries and will add each one after the participating business confirms publication consent.</p>
           <Link className="button" href="/work-with-us">Discuss a business challenge <EmojiGlyph emoji="➡️" /></Link>
         </Reveal>}
+
+        <aside className="project-privacy" aria-labelledby="project-privacy-label">
+          <div className="project-privacy-icon" aria-hidden="true"><EmojiGlyph emoji="🔒" /></div>
+          <div>
+            <p className="eyebrow" id="project-privacy-label">Partner privacy</p>
+            <p>To respect the privacy and confidentiality of our business partners, ProjectEcon only publicly showcases projects with the explicit consent of the businesses involved. All published case studies exclude sensitive and proprietary information.</p>
+          </div>
+        </aside>
       </div>
     </section>
   </>;
